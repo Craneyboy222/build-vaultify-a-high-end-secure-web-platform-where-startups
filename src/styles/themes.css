@@ -1,0 +1,32 @@
+/* Theme styles */
+.theme-dark {
+  @apply bg-gray-900 text-white;
+}
+
+.theme-light {
+  @apply bg-white text-gray-900;
+}
+
+.theme-blue {
+  @apply bg-blue-600 text-white;
+}
+
+.theme-red {
+  @apply bg-red-600 text-white;
+}
+
+.theme-green {
+  @apply bg-green-600 text-white;
+}
+
+.theme-yellow {
+  @apply bg-yellow-600 text-white;
+}
+
+.theme-toggle {
+  @apply cursor-pointer;
+}
+
+.theme-toggle:hover {
+  @apply opacity-75;
+}

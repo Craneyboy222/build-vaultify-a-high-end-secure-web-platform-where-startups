@@ -1,0 +1,40 @@
+/* Component styles */
+.card {
+  @apply bg-white shadow rounded-lg p-6;
+}
+
+.navbar {
+  @apply bg-white shadow-md px-4 py-3 flex justify-between items-center;
+}
+
+.modal {
+  @apply fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center;
+}
+
+.modal-content {
+  @apply bg-white p-6 rounded-lg shadow-lg;
+}
+
+dropdown {
+  @apply relative inline-block text-left;
+}
+
+dropdown-menu {
+  @apply absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-md py-1;
+}
+
+.alert {
+  @apply p-4 mb-4 border-l-4;
+}
+
+.alert-success {
+  @apply bg-green-50 border-green-500 text-green-700;
+}
+
+.alert-error {
+  @apply bg-red-50 border-red-500 text-red-700;
+}
+
+.alert-warning {
+  @apply bg-yellow-50 border-yellow-500 text-yellow-700;
+}

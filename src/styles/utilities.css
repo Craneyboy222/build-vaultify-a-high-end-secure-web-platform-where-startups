@@ -1,0 +1,36 @@
+/* Utility styles */
+.hide {
+  @apply hidden;
+}
+
+.show {
+  @apply block;
+}
+
+.text-center {
+  @apply text-center;
+}
+
+.full-width {
+  @apply w-full;
+}
+
+.max-w-sm {
+  @apply max-w-sm;
+}
+
+.max-w-lg {
+  @apply max-w-lg;
+}
+
+.border-radius-md {
+  @apply rounded-md;
+}
+
+.margin-auto {
+  @apply mx-auto;
+}
+
+.padding-md {
+  @apply p-4;
+}

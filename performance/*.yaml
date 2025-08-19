@@ -1,0 +1,88 @@
+# Load Balancer Configuration
+load_balancer:
+  type: application
+  rules:
+    - host: 'app.example.com'
+      path: '/*'
+      target_group_name: 'app-target-group'
+  health_check:
+    path: '/health'
+    interval: 30
+    timeout: 5
+    healthy_threshold: 2
+    unhealthy_threshold: 2
+
+# Auto-scaling Configuration
+auto_scaling:
+  min_size: 2
+  max_size: 10
+  desired_capacity: 4
+  metrics:
+    - type: CPUUtilization
+      target_value: 50
+
+# CDN Configuration
+cdn:
+  provider: 'aws-cloudfront'
+  distributions:
+    - origin_domain_name: 's3-bucket-name.s3.amazonaws.com'
+      enabled: true
+      default_cache_behavior:
+        target_origin_id: 'S3Origin'
+        viewer_protocol_policy: 'redirect-to-https'
+        allowed_methods:
+          - GET
+          - HEAD
+          - OPTIONS
+        cached_methods:
+          - GET
+          - HEAD
+        forwarded_values:
+          query_string: false
+          cookies:
+            forward: 'none'
+        min_ttl: 0
+        default_ttl: 86400
+        max_ttl: 31536000
+
+# OpenTelemetry Configuration
+opentelemetry:
+  service_name: 'enterprise-app'
+  exporters:
+    otlp:
+      endpoint: 'http://localhost:4317'
+  processors:
+    batch:
+      schedule_delay_millis: 5000
+      max_queue_size: 2048
+      max_export_batch_size: 512
+  resources:
+    - key: 'service.version'
+      value: '1.0.0'
+    - key: 'deployment.environment'
+      value: 'production'
+
+# Performance Testing Configuration
+performance_testing:
+  tool: 'k6'
+  scenarios:
+    load_test:
+      executor: 'ramping-arrival-rate'
+      startRate: 10
+      timeUnit: '1s'
+      preAllocatedVUs: 50
+      maxVUs: 100
+      stages:
+        - duration: '5m'
+          target: 100
+        - duration: '10m'
+          target: 100
+        - duration: '5m'
+          target: 0
+  thresholds:
+    http_req_duration:
+      - threshold: 'p(95)<500'
+        abortOnFail: true
+    http_req_failed:
+      - threshold: 'rate<0.01'
+        abortOnFail: true

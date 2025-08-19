@@ -1,0 +1,42 @@
+/* Animation styles */
+.fade-in {
+  @apply transition-opacity duration-300;
+  opacity: 0;
+}
+
+.fade-in-enter {
+  opacity: 0;
+}
+
+.fade-in-enter-active {
+  opacity: 1;
+}
+
+.fade-in-leave {
+  opacity: 1;
+}
+
+.fade-in-leave-active {
+  opacity: 0;
+}
+
+.slide-up {
+  @apply transition-transform duration-300;
+  transform: translateY(100%);
+}
+
+.slide-up-enter {
+  transform: translateY(100%);
+}
+
+.slide-up-enter-active {
+  transform: translateY(0);
+}
+
+.slide-up-leave {
+  transform: translateY(0);
+}
+
+.slide-up-leave-active {
+  transform: translateY(100%);
+}

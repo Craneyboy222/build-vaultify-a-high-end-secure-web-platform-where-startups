@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "capabilities": [
+    "document-management",
+    "secure-storage",
+    "authentication-management"
+  ],
+  "integrations": {
+    "oauthProviders": ["Google", "Microsoft"],
+    "storage": "AWS S3"
+  }
+}

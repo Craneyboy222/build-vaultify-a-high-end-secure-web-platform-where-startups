@@ -1,0 +1,14 @@
+{
+  "security": {
+    "enforceHttps": true,
+    "contentSecurityPolicy": "default-src 'self'; script-src 'self'; object-src 'none';",
+    "hsts": {
+      "maxAge": 31536000,
+      "includeSubDomains": true
+    }
+  },
+  "compliance": {
+    "gdpr": true,
+    "dataRetentionPeriod": 365
+  }
+}

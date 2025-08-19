@@ -1,0 +1,1 @@
+/* Admin products management state */
